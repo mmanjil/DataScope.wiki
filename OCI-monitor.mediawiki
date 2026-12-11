@@ -1,0 +1,104 @@
+Step 1: Verify Python on your OCI instance
+We'll use your existing configuration:
+VM: VM.Standard.A1.Flex
+CPU: 2 OCPUs
+RAM: 12 GB
+OS: Ubuntu 24.04
+Architecture: ARM64
+Before configuring a scheduled workload, let's check your Python installation.
+Connect to your OCI VM through SSH and run:
+python3 --version
+Then:
+python3 -m pip --version
+Finally:
+python3 -m venv --help
+Why these commands?
+Command | Purpose -- | -- python3 --version | Verify Python is installed python3 -m pip --version | Verify Python package management python3 -m venv --help | Verify virtual environment support
+We want the workload to run in an isolated Python environment without interfering with Ubuntu or Ollama.
+What we'll build
+Once Python is verified, we'll configure a lightweight scheduled data-processing task with:
+Automatic execution
+CPU and memory monitoring
+Execution logs
+Error handling
+Resource limits
+Automatic startup after VM reboots
+We'll avoid unnecessary sustained CPU load so the VM remains responsive for development.
+For now, run those three commands and share their output. We'll proceed to the next step after verifying your environment.
+<style> a { text-decoration: none; color: #464feb; } tr th, tr td { border: 1px solid #e6e6e6; } tr th { background-color: #f5f5f5; } </style>
+Step 1: Environment verification
+Component | Status -- | -- Python 3.12.3 | ✅ Installed pip | ❌ Not installed venv module | ✅ Available Ubuntu 24.04 | ✅ Compatible ARM64 | ✅ Compatible
+Before setting up the scheduled Python workload, let's install the missing dependencies.
+Step 2: Install pip and Python virtual environment support
+On your OCI VM, run:
+sudo apt update
+Then:
+sudo apt install -y python3-pip python3-venv
+What do these packages do?
+1. python3-pip
+Allows you to install Python packages such as:
+pandas
+numpy
+requests
+2. python3-venv
+Allows you to create isolated Python environments for your applications.
+Although your venv command displays help, this package ensures the necessary components are available to create environments with pip.
+Step 3: Verify installation
+Run:
+python3 -m pip --version
+You should see something similar to:
+pip 24.x from /usr/lib/python3/dist-packages/pip (python 3.12)
+The exact version may differ.
+Important
+We'll install project dependencies inside a virtual environment rather than modifying Ubuntu's system Python packages.
+Also, the scheduled workload can help us learn Linux automation and monitoring, but it cannot guarantee that Oracle won't reclaim your Always Free VM. We'll configure backups separately.
+For now, complete these steps and share the output of:
+python3 -m pip --version
+Once verified, we'll create an isolated Python environment for the scheduled workload.
+<style> a { text-decoration: none; color: #464feb; } tr th, tr td { border: 1px solid #e6e6e6; } tr th { background-color: #f5f5f5; } </style>
+✅ Current environment
+Component | Status -- | -- Python 3.12.3 | ✅ Installed pip 24.0 | ✅ Installed Python virtual environments | ✅ Available Ollama | ✅ Installed Ubuntu 24.04 | ✅ Running
+⚠️ One important observation
+Your installation output shows:
+Pending kernel upgrade!
+Your VM is currently running:
+7.0.0-1013-oracle
+But Ubuntu has installed a newer kernel:
+7.0.0-1020-oracle
+This is not an installation failure. Ubuntu is simply telling you that a reboot is needed to activate the updated kernel.
+The package update also restarted Ollama and several other services.
+Step 3: Reboot your OCI instance
+Before configuring our Python environment, I recommend completing the kernel update.
+1. Run:
+sudo reboot
+What happens?
+Your SSH connection will disconnect.
+Ubuntu will restart.
+The updated kernel should load.
+Ollama should start automatically through systemd.
+Important: Rebooting normally preserves your VM and its files. However, because you're using an Always Free instance, make sure important data is backed up. A reboot is not a guarantee against unrelated OCI availability or reclamation risks.
+2. Reconnect through SSH
+From Windows PowerShell:
+ssh -i "C:\Users\mmunankarmi\Downloads\ssh-key-2026-12-10.key" -L 11434:127.0.0.1:11434 ubuntu@158.101.3.156
+3. Verify the kernel
+Once connected, run:
+uname -r
+Expected output:
+7.0.0-1020-oracle
+4. Verify Ollama
+Run:
+sudo systemctl is-active ollama
+Expected output:
+active
+Next step
+Once the reboot is complete, we'll create an isolated Python environment and configure the scheduled data-processing workload.
+For now, reboot and share the outputs of uname -r and sudo systemctl is-active ollama.
+We'll continue one step at a time.
+Step 4: Create a Python virtual environment We'll keep the scheduled workload separate from your future Intelligent Data Quality Platform. 
+1. Create a directory Run: mkdir -p ~/oci-monitor 
+2. Navigate into it cd ~/oci-monitor
+ 3. Create a virtual environment python3 -m venv .venv This creates an isolated Python environment inside your oci-monitor directory. 
+4. Activate it source .venv/bin/activate Your terminal prompt should change to something like: (.venv) ubuntu@nirvana-vnic:~/oci-monitor$ 
+5. Verify Python and pip Run: which python python -m pip --version The Python executable should point to: /home/ubuntu/oci-monitor/.venv/bin/python Why are we doing this?
+
+ This environment will let us install dependencies without affecting Ubuntu's system Python installation. We'll use it for legitimate scheduled processing and resource monitoring, rather than artificially consuming CPU or memory to bypass Oracle's idle-instance policy. Next step Once the virtual environment is working, we'll set up the monitoring and scheduled workload. For now, complete these commands and share the output of: which python python -m pip --version We'll continue one step at a time.
