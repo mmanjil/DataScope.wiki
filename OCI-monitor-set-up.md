@@ -8,5 +8,91 @@ python3 -m pip --version | Verify Python package management
 python3 -m venv --help | Verify virtual environment support
 
 </div></div><div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol" style="display: block; margin: 1em 0px; color: rgb(222, 222, 222); font-family: &quot;Segoe Sans&quot;, &quot;Segoe UI&quot;, &quot;Segoe UI Web (West European)&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(36, 36, 36); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">We want the workload to run in an isolated Python environment without interfering with Ubuntu or Ollama.</div><h3 style="font-size: 20px; line-height: 28px; color: rgb(222, 222, 222); font-family: &quot;Segoe Sans&quot;, &quot;Segoe UI&quot;, &quot;Segoe UI Web (West European)&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(36, 36, 36); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">What we'll build</h3><div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol" style="display: block; margin: 1em 0px; color: rgb(222, 222, 222); font-family: &quot;Segoe Sans&quot;, &quot;Segoe UI&quot;, &quot;Segoe UI Web (West European)&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(36, 36, 36); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Once Python is verified, we'll configure a lightweight scheduled data-processing task with:</div><ul style="margin: 4px 0px; padding-inline: 24px 0px; box-sizing: border-box; list-style-type: disc; color: rgb(222, 222, 222); font-family: &quot;Segoe Sans&quot;, &quot;Segoe UI&quot;, &quot;Segoe UI Web (West European)&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(36, 36, 36); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf" style="padding-inline-start: 4px;">Automatic execution</li><li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf" style="padding-inline-start: 4px;">CPU and memory monitoring</li><li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf" style="padding-inline-start: 4px;">Execution logs</li><li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf" style="padding-inline-start: 4px;">Error handling</li><li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf" style="padding-inline-start: 4px;">Resource limits</li><li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf" style="padding-inline-start: 4px;">Automatic startup after VM reboots</li></ul><div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol" style="display: block; margin: 1em 0px; color: rgb(222, 222, 222); font-family: &quot;Segoe Sans&quot;, &quot;Segoe UI&quot;, &quot;Segoe UI Web (West European)&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(36, 36, 36); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">We'll avoid unnecessary sustained CPU load so the VM remains responsive for development.</div><div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol" style="display: block; margin: 1em 0px 0px; color: rgb(222, 222, 222); font-family: &quot;Segoe Sans&quot;, &quot;Segoe UI&quot;, &quot;Segoe UI Web (West European)&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(36, 36, 36); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong style="font-weight: 600;">For now, run those three commands and share their output.</strong> We'll proceed to the next step after verifying your environment.</div><!--EndFragment-->
+<html>
+<body>
+<!--StartFragment--><html contenteditable="false"><head><style>
+a {
+    text-decoration: none;
+    color: #464feb;
+}
+tr th, tr td {
+    border: 1px solid #e6e6e6;
+}
+tr th {
+    background-color: #f5f5f5;
+}
+</style></head><tbody contenteditable="false"><tr><td style="vertical-align:top"><div style="font-family:'Segoe UI';font-size:14px;font-style:normal;font-weight:400;line-height:20px"><h3>Step 1: Environment verification</h3>
+<div class="___t560gm0 f1cj1034 ftgm304 f1oy3dpc fm6nont f48hbct" role="group" aria-label="Table" data-stable-ignore="true" tabindex="-1" data-tabster="{&quot;restorer&quot;:{&quot;type&quot;:1}}" aria-expanded="false">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="___1dmoc29 f10pi13n ftgm304 f1enuhaj fdclmfp f1nbblvp fat0sn4 f1ov4xf1 fekwl8i f1lmfglv f1oz7aqm f1abmfm4 f1w619qj f16h0jq8" role="group" aria-label="Table content">
+Component | Status
+-- | --
+Python 3.12.3 | ✅ Installed
+pip | ❌ Not installed
+venv module | ✅ Available
+Ubuntu 24.04 | ✅ Compatible
+ARM64 | ✅ Compatible
+
+</div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Before setting up the scheduled Python workload, let's install the missing dependencies.</div>
+<h2>Step 2: Install pip and Python virtual environment support</h2>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">On your OCI VM, run:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_66f_" role="group" aria-label="bash code block" aria-describedby="code-block-text-_r_66f_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>sudo apt update</code></pre></div></div></div></div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Then:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_66g_" role="group" aria-label="bash code block" aria-describedby="code-block-text-_r_66g_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>sudo apt install -y python3-pip python3-venv</code></pre></div></div></div></div></div>
+<h3>What do these packages do?</h3>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol"><strong>1. python3-pip</strong></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Allows you to install Python packages such as:</div>
+<ul>
+<li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf">pandas</li>
+<li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf">numpy</li>
+<li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf">requests</li>
+</ul>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol"><strong>2. python3-venv</strong></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Allows you to create isolated Python environments for your applications.</div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Although your <code>venv</code> command displays help, this package ensures the necessary components are available to create environments with pip.</div>
+<h3>Step 3: Verify installation</h3>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Run:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_66h_" role="group" aria-label="bash code block" aria-describedby="code-block-text-_r_66h_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>python3 -m pip --version</code></pre></div></div></div></div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">You should see something similar to:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_66i_" role="group" aria-label="text code block" aria-describedby="code-block-text-_r_66i_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>pip 24.x from /usr/lib/python3/dist-packages/pip (python 3.12)</code></pre></div></div></div></div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">The exact version may differ.</div>
+<h3>Important</h3>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">We'll install project dependencies inside a virtual environment rather than modifying Ubuntu's system Python packages.</div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Also, the scheduled workload can help us learn Linux automation and monitoring, but it <strong>cannot guarantee that Oracle won't reclaim your Always Free VM</strong>. We'll configure backups separately.</div>
+<hr>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol"><strong>For now, complete these steps and share the output of:</strong></div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_66j_" role="group" aria-label="bash code block" aria-describedby="code-block-text-_r_66j_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>python3 -m pip --version</code></pre></div></div></div></div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Once verified, we'll create an isolated Python environment for the scheduled workload.</div></div></td></tr><tr></tr></tbody></html><!--EndFragment-->
+</body>
+</html>
+
 </body>
 </html>
