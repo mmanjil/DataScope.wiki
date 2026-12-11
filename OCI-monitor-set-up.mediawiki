@@ -92,6 +92,101 @@ ARM64 | ✅ Compatible
 <div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_66j_" role="group" aria-label="bash code block" aria-describedby="code-block-text-_r_66j_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>python3 -m pip --version</code></pre></div></div></div></div></div>
 <div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Once verified, we'll create an isolated Python environment for the scheduled workload.</div></div></td></tr><tr></tr></tbody></html><!--EndFragment-->
 </body>
+<html>
+<body>
+<!--StartFragment--><html contenteditable="false"><head><style>
+a {
+    text-decoration: none;
+    color: #464feb;
+}
+tr th, tr td {
+    border: 1px solid #e6e6e6;
+}
+tr th {
+    background-color: #f5f5f5;
+}
+</style></head><tbody contenteditable="false"><tr><td style="vertical-align:top"><div style="font-family:'Segoe UI';font-size:14px;font-style:normal;font-weight:400;line-height:20px"><h3>✅ Current environment</h3>
+<div class="___t560gm0 f1cj1034 ftgm304 f1oy3dpc fm6nont f48hbct" role="group" aria-label="Table" data-stable-ignore="true" tabindex="-1" data-tabster="{&quot;restorer&quot;:{&quot;type&quot;:1}}" aria-expanded="false">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="___1dmoc29 f10pi13n ftgm304 f1enuhaj fdclmfp f1nbblvp fat0sn4 f1ov4xf1 fekwl8i f1lmfglv f1oz7aqm f1abmfm4 f1w619qj f16h0jq8" role="group" aria-label="Table content">
+Component | Status
+-- | --
+Python 3.12.3 | ✅ Installed
+pip 24.0 | ✅ Installed
+Python virtual environments | ✅ Available
+Ollama | ✅ Installed
+Ubuntu 24.04 | ✅ Running
+
+</div></div>
+<h3>⚠️ One important observation</h3>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Your installation output shows:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_6cq_" role="group" aria-label="text code block" aria-describedby="code-block-text-_r_6cq_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>Pending kernel upgrade!</code></pre></div></div></div></div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Your VM is currently running:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_6cr_" role="group" aria-label="text code block" aria-describedby="code-block-text-_r_6cr_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>7.0.0-1013-oracle</code></pre></div></div></div></div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">But Ubuntu has installed a newer kernel:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_6cs_" role="group" aria-label="text code block" aria-describedby="code-block-text-_r_6cs_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>7.0.0-1020-oracle</code></pre></div></div></div></div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol"><strong>This is not an installation failure.</strong> Ubuntu is simply telling you that a reboot is needed to activate the updated kernel.</div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">The package update also restarted Ollama and several other services.</div>
+<hr>
+<h2>Step 3: Reboot your OCI instance</h2>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Before configuring our Python environment, I recommend completing the kernel update.</div>
+<h3>1. Run:</h3>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_6ct_" role="group" aria-label="bash code block" aria-describedby="code-block-text-_r_6ct_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>sudo reboot</code></pre></div></div></div></div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol"><strong>What happens?</strong></div>
+<ol>
+<li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf">Your SSH connection will disconnect.</li>
+<li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf">Ubuntu will restart.</li>
+<li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf">The updated kernel should load.</li>
+<li class="___ccc16d0 fje8fi8 f1ng9h0j f1bwykku f18jd3zf">Ollama should start automatically through systemd.</li>
+</ol>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol"><strong>Important:</strong> Rebooting normally preserves your VM and its files. However, because you're using an Always Free instance, make sure important data is backed up. A reboot is not a guarantee against unrelated OCI availability or reclamation risks.</div>
+<h3>2. Reconnect through SSH</h3>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">From Windows PowerShell:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_6cu_" role="group" aria-label="powershell code block" aria-describedby="code-block-text-_r_6cu_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>ssh -i "C:\Users\mmunankarmi\Downloads\ssh-key-2026-12-10.key" -L 11434:127.0.0.1:11434 ubuntu@158.101.3.156</code></pre></div></div></div></div></div>
+<h3>3. Verify the kernel</h3>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Once connected, run:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_6cv_" role="group" aria-label="bash code block" aria-describedby="code-block-text-_r_6cv_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>uname -r</code></pre></div></div></div></div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Expected output:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_6d0_" role="group" aria-label="text code block" aria-describedby="code-block-text-_r_6d0_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>7.0.0-1020-oracle</code></pre></div></div></div></div></div>
+<h3>4. Verify Ollama</h3>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Run:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_6d1_" role="group" aria-label="bash code block" aria-describedby="code-block-text-_r_6d1_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>sudo systemctl is-active ollama</code></pre></div></div></div></div></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Expected output:</div>
+<div class="___hy8ozz0 f10pi13n f1koksc9 ffwt4oh frbg12y fgutdgb f159t74k f1irbtxz fml94gg f14e36gq f17qsv72 fcwkhs0 f19q529j fr8ou9z f1ccdub3 f1pfoh9j f1511p4b"><div id="code-block-host-_r_6d2_" role="group" aria-label="text code block" aria-describedby="code-block-text-_r_6d2_" tabindex="-1" class="___1buq87k f10pi13n f7oukh6 flia7il ft3g99h f10ctilh fbrgsyq f5p0z4x"><div><div class="___dkbdks0 f1bxpd7w" role="presentation"><div><pre><code>active</code></pre></div></div></div></div></div>
+<hr>
+<h3>Next step</h3>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">Once the reboot is complete, we'll create an isolated Python environment and configure the scheduled data-processing workload.</div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol"><strong>For now, reboot and share the outputs of <code>uname -r</code> and <code>sudo systemctl is-active ollama</code>.</strong></div>
+<div class="paragraph-in-scc-markdown-text ___1ngh792 ftgm304 f1iaxwol">We'll continue one step at a time.</div></div></td></tr><tr></tr></tbody></html><!--EndFragment-->
+</body>
+</html>
 </html>
 
 </body>
