@@ -188,6 +188,34 @@ Ubuntu 24.04 | ✅ Running
 </body>
 </html>
 </html>
-
+Step 4: Create a Python virtual environment
+We'll keep the scheduled workload separate from your future Intelligent Data Quality Platform.
+1. Create a directory
+Run:
+mkdir -p ~/oci-monitor
+2. Navigate into it
+cd ~/oci-monitor
+3. Create a virtual environment
+python3 -m venv .venv
+This creates an isolated Python environment inside your oci-monitor directory.
+4. Activate it
+source .venv/bin/activate
+Your terminal prompt should change to something like:
+(.venv) ubuntu@nirvana-vnic:~/oci-monitor$
+5. Verify Python and pip
+Run:
+which python
+python -m pip --version
+The Python executable should point to:
+/home/ubuntu/oci-monitor/.venv/bin/python
+Why are we doing this?
+This environment will let us install dependencies without affecting Ubuntu's system Python installation.
+We'll use it for legitimate scheduled processing and resource monitoring, rather than artificially consuming CPU or memory to bypass Oracle's idle-instance policy.
+Next step
+Once the virtual environment is working, we'll set up the monitoring and scheduled workload.
+For now, complete these commands and share the output of:
+which python
+python -m pip --version
+We'll continue one step at a time.
 </body>
 </html>
